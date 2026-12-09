@@ -64,7 +64,7 @@ rustix = { version = "1", features = ["fs"], optional = true }
 windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"], optional = true }
 
 [dev-dependencies]
-lopdf = { version = "0.38", default-features = false }
+lopdf = { version = "0.42", default-features = false }
 sha2 = "0.10"
 tempfile = "3"
 unicode-normalization = "0.1"
