@@ -339,7 +339,7 @@ the same `rhodopsin` binary from a pinned revision, inside its own `Cargo.lock`:
 
 ```toml
 [dependencies]
-rhodopsin = { git = "https://github.com/stellar-aiz/rhodopsin", rev = "<sha>" }
+rhodopsin = { git = "https://github.com/otiai10/rhodopsin", rev = "<sha>" }
 ```
 
 ```rust,ignore

@@ -4,7 +4,7 @@ version = "0.4.0"
 edition = "2024"
 description = "CLI and Rust library for converting PPTX to PNG or PDF, PDF to PNG, and XLSX to PDF, without Office (early implementation)"
 license = "MIT"
-repository = "https://github.com/stellar-aiz/rhodopsin"
+repository = "https://github.com/otiai10/rhodopsin"
 
 [features]
 default = ["cli", "xlsx", "pdf-input"]
