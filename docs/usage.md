@@ -26,6 +26,19 @@ the manifest is written only after successful completion.
 
 Output width must be 64–4096 pixels (default 1600). See `rhodopsin --help` for all arguments.
 
+## Install with Cargo
+
+Tagged versions from 0.4.1 on are published to [crates.io](https://crates.io/crates/rhodopsin).
+This builds the CLI for any platform with a Rust toolchain, including those without a
+release ZIP (such as Intel macOS and Linux arm64):
+
+```sh
+cargo install rhodopsin --locked                  # latest version
+cargo install rhodopsin --version 0.4.1 --locked  # exact version
+```
+
+`--locked` builds with the dependency versions recorded in the crate's `Cargo.lock`.
+
 ## Install from a release
 
 Tagged versions are published as GitHub pre-releases with one ZIP per target
@@ -286,12 +299,11 @@ an approximation warning; strict mode is not a PowerPoint compatibility test.
 
 ## Rust library
 
-The package also provides a library crate. This local-path example does not
-assume a crates.io release:
+The package also provides a library crate, published on crates.io:
 
 ```toml
 [dependencies]
-rhodopsin = { path = "../rhodopsin" }
+rhodopsin = "0.4"
 ```
 
 ```rust,no_run

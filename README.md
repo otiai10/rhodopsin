@@ -12,16 +12,18 @@ Early implementation: rendering is approximate, not fully PowerPoint-compatible.
 rhodopsin <INPUT> [--format png|pdf] [--out PATH] [--width N] [...]
 ```
 
-Download a prebuilt binary from the [releases page](https://github.com/otiai10/rhodopsin/releases)
-(pre-release, unsigned; see [installing from a release](docs/usage.md#install-from-a-release)),
-or install from this checkout with Rust and Cargo (to call it from Rust instead, see the
-[library guide](docs/usage.md#rust-library)):
+Install with Rust and Cargo from [crates.io](https://crates.io/crates/rhodopsin), or download a
+prebuilt binary from the [releases page](https://github.com/otiai10/rhodopsin/releases)
+(pre-release, unsigned; see [installing from a release](docs/usage.md#install-from-a-release)).
+To call it from Rust instead, see the [library guide](docs/usage.md#rust-library).
 
 ```sh
-cargo install --path . --locked
+cargo install rhodopsin --locked
 rhodopsin slides.pptx
 rhodopsin --help
 ```
+
+From a checkout, use `cargo install --path . --locked`.
 
 Writes `slides.rhodopsin/slide-001.png`, etc., and `manifest.json`.
 Use `--out images` to choose a destination; existing directories are never overwritten.
