@@ -97,7 +97,7 @@ jobs:
           retention-days: 7
   publish:
     name: Publish pre-release
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: [guard, bundle]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -140,7 +140,7 @@ jobs:
             --title "rhodopsin $VERSION" --notes-file notes.md "${zips[@]}" SHA256SUMS
   crates-io:
     name: Publish to crates.io
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: [guard, bundle]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
