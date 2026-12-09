@@ -1,10 +1,16 @@
 [package]
 name = "rhodopsin"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 description = "CLI and Rust library for converting PPTX to PNG or PDF, PDF to PNG, and XLSX to PDF, without Office (early implementation)"
 license = "MIT"
 repository = "https://github.com/otiai10/rhodopsin"
+readme = "README.md"
+keywords = ["pptx", "xlsx", "pdf", "powerpoint", "converter"]
+categories = ["command-line-utilities", "multimedia::images", "rendering"]
+# The published crate carries only what building and licensing need; tests, fixtures, examples,
+# docs, and tools stay in the repository.
+include = ["/src/**", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md"]
 
 [features]
 default = ["cli", "xlsx", "pdf-input"]

@@ -2,7 +2,8 @@ name: Release
 # Publishes the development bundles from tools/distribution-bundle.py as a
 # GitHub pre-release (docs/history/20261030_release-publication.md). workflow_dispatch is a
 # dry run: it builds, verifies, and smoke-tests the bundles and keeps them as workflow
-# artifacts without creating a release.
+# artifacts without creating a release. A tag also publishes the crate to crates.io
+# (docs/history/20261209_crates-io-publication.md).
 on:
   push:
     tags: ['v*']
@@ -96,7 +97,7 @@ jobs:
           retention-days: 7
   publish:
     name: Publish pre-release
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: [guard, bundle]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -137,3 +138,39 @@ jobs:
           NOTES
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
             --title "rhodopsin $VERSION" --notes-file notes.md "${zips[@]}" SHA256SUMS
+  crates-io:
+    name: Publish to crates.io
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [guard, bundle]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Trusted publishing: crates.io trusts this workflow file in otiai10/rhodopsin and
+    # exchanges the job's OIDC token for a short-lived publish token. No stored secret.
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Pin Rust toolchain
+        run: |
+          rustup toolchain install 1.97.0 --profile minimal
+          rustup override set 1.97.0
+      - name: Skip a version that crates.io already has
+        id: existing
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' -A 'rhodopsin-release-workflow' \
+            "https://crates.io/api/v1/crates/rhodopsin/$VERSION")
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          if [ "$status" = 200 ]; then
+            echo "::notice::rhodopsin $VERSION is already on crates.io; not publishing it again"
+          fi
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        if: steps.existing.outputs.status != '200'
+        id: auth
+      - name: Publish the crate
+        if: steps.existing.outputs.status != '200'
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish --locked
